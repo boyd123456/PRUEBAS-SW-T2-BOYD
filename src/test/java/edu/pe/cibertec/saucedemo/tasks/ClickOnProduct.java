@@ -9,9 +9,16 @@ import net.serenitybdd.screenplay.playwright.interactions.Click;
 public class ClickOnProduct {
 
     public static Performable named(String productName) {
-        return Task.where("{0} click on product '" + productName + "'",
-                Click.on(Target.the("Product " + productName)
-                        .locatedBy(InventoryPage.itemNameLink(productName))));
-    }
 
+        return Task.where(
+                "{0} clicks on the product '" + productName + "'",
+
+                Click.on(
+                        Target.the("Product " + productName)
+                                .locatedBy(
+                                        InventoryPage.itemNameLink(productName)
+                                )
+                )
+        );
+    }
 }

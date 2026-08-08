@@ -8,12 +8,18 @@ import net.serenitybdd.screenplay.playwright.interactions.SelectFromOptions;
 
 public class SortProducts {
 
-    public static Performable by(String sortOperation) {
-        return Task.where("{0} sorts prodcuts by '" + sortOperation + "'",
-                SelectFromOptions.byVisibleText(sortOperation)
-                        .from(Target.the("").locatedBy(InventoryPage.ORDER_PRODUCT_SELECT))
+    public static Performable by(String sortOption) {
 
+        return Task.where(
+                "{0} sorts products by '" + sortOption + "'",
+
+                SelectFromOptions.byVisibleText(sortOption)
+                        .from(
+                                Target.the("Product sort selector")
+                                        .locatedBy(
+                                                InventoryPage.ORDER_PRODUCT_SELECT
+                                        )
+                        )
         );
     }
-
 }
